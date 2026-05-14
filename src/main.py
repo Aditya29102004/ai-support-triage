@@ -20,24 +20,19 @@ def create_sample_data():
 def main():
     print("Initializing AI Support Ticket Pipeline...")
     
-    # 1. Create dummy data
-    create_sample_data()
+    # 1. Initialize pipeline
+    pipeline = ClassificationPipeline(confidence_threshold=0.75)
     
-    # 2. Initialize pipeline
-    # pipeline = ClassificationPipeline(confidence_threshold=0.75)
-    
-    # 3. Process CSV (Uncomment to run against OpenAI)
-    # try:
-    #     final_df = pipeline.process_csv(
-    #         input_csv='data/sample_tickets.csv',
-    #         output_csv='data/classified_tickets.csv'
-    #     )
-    #     print("\nSample Results:")
-    #     print(final_df[['ticket_id', 'category', 'escalation_flag']].head(10))
-    # except Exception as e:
-    #     print(f"Pipeline error: {e}")
-        
-    print("Pipeline ready. Uncomment the execution code in main.py to run.")
+    # 2. Process CSV using OpenAI
+    try:
+        final_df = pipeline.process_csv(
+            input_csv='data/test_tickets.csv',
+            output_csv='data/classified_tickets.csv'
+        )
+        print("\nResults:")
+        print(final_df[['ticket_id', 'category', 'escalation_flag']].head(10))
+    except Exception as e:
+        print(f"Pipeline error: {e}")
 
 if __name__ == "__main__":
     main()
